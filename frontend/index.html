@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fake Link Detection</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <h1>Fake Link Detection</h1>
+      <p>Analyze links or screenshots, review feedback, and watch the trust and danger charts update.</p>
+    </header>
+
+    <section class="analysis-panel">
+      <div class="card">
+        <h2>Link Analyzer</h2>
+        <label><input type="radio" name="mode" value="link" checked /> Analyze with link</label>
+        <label><input type="radio" name="mode" value="screenshot" /> Analyze with screenshot</label>
+
+        <div id="link-input" class="analysis-input">
+          <input id="url-input" type="text" placeholder="Enter a URL to analyze" />
+        </div>
+
+        <div id="screenshot-input" class="analysis-input hidden">
+          <input id="screenshot-name-input" type="text" placeholder="Enter screenshot name or description" />
+          <div class="hint">You can type the screenshot label or name to simulate screenshot analysis.</div>
+        </div>
+
+        <button id="analyze-button">Analyze</button>
+
+        <div id="analysis-result" class="result-card hidden">
+          <h3>Analysis Result</h3>
+          <div><strong>Mode:</strong> <span id="result-mode"></span></div>
+          <div><strong>Label:</strong> <span id="result-label"></span></div>
+          <div><strong>Confidence:</strong> <span id="result-confidence"></span></div>
+          <div><strong>Reason:</strong> <span id="result-reason"></span></div>
+          <div id="result-trigger" class="trigger-warning"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Charts</h2>
+        <div class="charts-row">
+          <div class="chart-card">
+            <h3>Link Analysis</h3>
+            <canvas id="link-chart"></canvas>
+          </div>
+          <div class="chart-card">
+            <h3>Screenshot Analysis</h3>
+            <canvas id="screenshot-chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="feedback-panel card">
+      <h2>User Feedback</h2>
+      <form id="feedback-form">
+        <input id="feedback-url" type="text" placeholder="Link URL" required />
+        <select id="feedback-rating" required>
+          <option value="safe">Safe</option>
+          <option value="trustable">Trustable</option>
+          <option value="danger">Danger</option>
+        </select>
+        <textarea id="feedback-message" rows="3" placeholder="Leave feedback about this link..."></textarea>
+        <button type="submit">Submit Feedback</button>
+      </form>
+
+      <div class="feedback-list" id="feedback-list"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

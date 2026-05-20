@@ -1,0 +1,12 @@
+[
+  { "url": "http://login-secure.example.com", "label": "danger", "reason": "phishing login page with suspicious domain" },
+  { "url": "https://trusted-bank.example.com", "label": "trustable", "reason": "known secure bank domain" },
+  { "url": "http://free-gift.example.com", "label": "danger", "reason": "spam link offering free prizes" },
+  { "url": "https://github.com", "label": "safe", "reason": "widely trusted code hosting site" },
+  { "url": "https://secure-login.example.com", "label": "trustable", "reason": "secure login portal with HTTPS" },
+  { "url": "http://cheap-software-downloads.example.com", "label": "danger", "reason": "malware distribution site" },
+  { "url": "https://news.example.com", "label": "safe", "reason": "news source with no suspicious elements" },
+  { "url": "https://verify-account.example.com", "label": "danger", "reason": "account verification scam page" },
+  { "url": "https://shopping.example.com", "label": "safe", "reason": "legitimate shopping portal" },
+  { "url": "https://trusted-support.example.com", "label": "trustable", "reason": "known support portal with secure certificate" }
+]
